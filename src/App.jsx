@@ -7,12 +7,11 @@ import Form from './components/Form';
 function App() {
 
   const apiKey = "f73c0a48";
-
   const [movie, setMovie] = useState(null);
 
-  const getMovie = async(searchTerm) => {
+  const getMovie = async(searchterm) => {
     try {
-      const response = await fetch(`http://www.omdbapi.com/?apikey=${apiKey}&t=${searchTerm}`)
+      const response = await fetch(`http://www.omdbapi.com/?apikey=${apiKey}&t=${searchterm}`)
       const data = await response.json();
       setMovie(data);
     } catch (err) {
